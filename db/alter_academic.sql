@@ -1,0 +1,17 @@
+USE academic_erp;
+ALTER TABLE Students ADD CONSTRAINT fk_stu_domain FOREIGN KEY (domain_id) REFERENCES Domains(domain_id);
+ALTER TABLE Students ADD CONSTRAINT fk_stu_spec FOREIGN KEY (specialisation_id) REFERENCES Specialisation(id);
+ALTER TABLE Student_Courses ADD CONSTRAINT fk_sc_student FOREIGN KEY (student_id) REFERENCES Students(student_id);
+ALTER TABLE Student_Courses ADD CONSTRAINT fk_sc_course FOREIGN KEY (course_id) REFERENCES Courses(course_id);
+ALTER TABLE Student_Courses ADD CONSTRAINT fk_sc_grade FOREIGN KEY (grade_id) REFERENCES Grades(grade_id);
+ALTER TABLE Student_Courses ADD CONSTRAINT uq_sc UNIQUE (student_id, course_id);
+ALTER TABLE Placement ADD CONSTRAINT fk_pl_org FOREIGN KEY (organisation_id) REFERENCES Organisations(id);
+ALTER TABLE Placement_Filter ADD CONSTRAINT fk_pf_pl FOREIGN KEY (placement_id) REFERENCES Placement(id);
+ALTER TABLE Placement_Filter ADD CONSTRAINT fk_pf_spec FOREIGN KEY (specialisation_id) REFERENCES Specialisation(id);
+ALTER TABLE Placement_Filter ADD CONSTRAINT fk_pf_dom FOREIGN KEY (domain_id) REFERENCES Domains(domain_id);
+ALTER TABLE Placement_Student ADD CONSTRAINT fk_ps_pl FOREIGN KEY (placement_id) REFERENCES Placement(id);
+ALTER TABLE Placement_Student ADD CONSTRAINT fk_ps_stu FOREIGN KEY (student_id) REFERENCES Students(student_id);
+ALTER TABLE Placement_Student ADD CONSTRAINT uq_ps UNIQUE (placement_id, student_id);
+ALTER TABLE Placement_Student ADD CONSTRAINT ck_ps_acc CHECK (acceptance IN ('PENDING','ACCEPTED','REJECTED'));
+CREATE INDEX idx_pf_placement ON Placement_Filter(placement_id);
+CREATE INDEX idx_sc_student ON Student_Courses(student_id);
